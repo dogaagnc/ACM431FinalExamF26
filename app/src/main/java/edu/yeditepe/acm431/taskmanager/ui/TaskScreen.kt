@@ -113,10 +113,23 @@ fun TaskScreenContent(
                 else -> {
                     // TODO Q1-1: Display uiState.tasks in a LazyColumn.
                     // Reuse TaskItem for every row.
+                    @Composable
+                    fun TaskItem(uiState: List<uiState>) {
+                        LazyColumn {
+                            items(
+                                items =uiState,
+                                key = { uiState -> uiState}
+                            ) { uiState->
+                                ListItem(
+                                    headlineContent = { Text(uiState.title) }
+                                )
+                            }
+                        }
 
 
 
-                    // TODO Q2-2: Pass a callback that calls
+
+                        // TODO Q2-2: Pass a callback that calls
                     // onTaskCompletionChange(task.id, newCompletionValue).
                     var  onTaskCompletionChange by remember { mutableStateOf(false) }
 
