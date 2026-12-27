@@ -13,6 +13,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -86,6 +87,9 @@ fun TaskScreenContent(
                     onClick = {
                         // TODO Q2-1: Trim and validate taskTitle.
                         // If it is not blank, call onAddTask(...) and clear the field.
+                        if (taskTitle == "...") onAddTask
+
+
                     }
                 ) {
                     Text("Add")
@@ -97,17 +101,27 @@ fun TaskScreenContent(
             when {
                 uiState.isLoading -> {
                     // TODO Q5-1: Display a CircularProgressIndicator.
+                    CircularProgressIndicator()
+
                 }
 
                 uiState.tasks.isEmpty() -> {
                     // TODO Q5-2: Display a helpful message that there are no tasks.
+                    Text(text = "There are no tasks.")
                 }
 
                 else -> {
                     // TODO Q1-1: Display uiState.tasks in a LazyColumn.
                     // Reuse TaskItem for every row.
+
+
+
                     // TODO Q2-2: Pass a callback that calls
                     // onTaskCompletionChange(task.id, newCompletionValue).
+                    var  onTaskCompletionChange by remember { mutableStateOf(false) }
+
+
+
                 }
             }
         }

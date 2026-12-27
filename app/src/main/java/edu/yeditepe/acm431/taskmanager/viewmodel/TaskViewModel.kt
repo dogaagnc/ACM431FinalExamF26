@@ -28,6 +28,8 @@ class TaskViewModel : ViewModel() {
             // TODO Q4-2: Collect repository.observeTasks().
             // For each emitted list, update _uiState.tasks and set isLoading = false.
             // The UI should receive every subsequent repository update.
+
+
             _uiState.update { current -> current.copy(isLoading = false) }
         }
     }
@@ -38,6 +40,11 @@ class TaskViewModel : ViewModel() {
     fun addTask(title: String) {
         // TODO Q3-3: Launch a coroutine in viewModelScope.
         // Call repository.addTask(title) inside that coroutine.
+        class viewModelScope : ViewModel() {
+            private val viewModelScope = MutableStateFlow(viewModelScope())
+            val viewModelScope: StateFlow<viewModelScope> = _uiState
+        }
+        repository.addTask(title)
     }
 
     /**
